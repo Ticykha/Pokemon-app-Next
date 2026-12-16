@@ -3,9 +3,12 @@ import PokemonList from "@/components/PokemonList";
 
 export default function Home() {
   return (
-    <main className="p-6">
-      <h1 className="text-4xl font-bold text-center mb-8">Pokédex</h1>
-      <Suspense fallback={<p className="text-center">Loading...</p>}>
+    <main className="pokedex-page">
+      <header className="pokedex-header">
+        <p className="pokedex-eyebrow">Explore the Pokémon</p>
+        <h1>Pokédex</h1>
+      </header>
+      <Suspense fallback={<p className="pokedex-loading">Loading Pokémon...</p>}>
         <PokemonList />
       </Suspense>
     </main>

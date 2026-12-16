@@ -10,7 +10,7 @@ export default async function PokemonList() {
   const data = await response.json();
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+    <div className="pokemon-grid">
       {data.results.map((pokemon: PokemonItem) => (
         <PokemonCard key={pokemon.name} url={pokemon.url} />
       ))}

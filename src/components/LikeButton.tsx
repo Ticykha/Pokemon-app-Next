@@ -8,7 +8,10 @@ export default function LikeButton() {
   return (
     <button
       onClick={() => setLiked(!liked)}
-      className="absolute top-3 right-3 text-xl"
+      className="like-button"
+      aria-label={liked ? "Remove from favorites" : "Add to favorites"}
+      aria-pressed={liked}
+      type="button"
     >
       {liked ? "❤️" : "🤍"}
     </button>
