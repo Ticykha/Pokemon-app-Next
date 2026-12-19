@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import PokemonList from "@/components/PokemonList";
+import PokemonCardSkeleton from "@/components/PokemonCardSkeleton";
 import SearchBar from "@/components/SearchBar";
 
 type HomeProps = {
@@ -19,7 +20,18 @@ export default async function Home({ searchParams }: HomeProps) {
       <SearchBar search={search} />
       <Suspense
         key={search}
-        fallback={<p className="pokedex-loading">Loading Pokémon...</p>}
+        fallback={
+          <div className="pokemon-grid">
+            <PokemonCardSkeleton />
+            <PokemonCardSkeleton />
+            <PokemonCardSkeleton />
+            <PokemonCardSkeleton />
+            <PokemonCardSkeleton />
+            <PokemonCardSkeleton />
+            <PokemonCardSkeleton />
+            <PokemonCardSkeleton />
+          </div>
+        }
       >
         <PokemonList search={search} />
       </Suspense>

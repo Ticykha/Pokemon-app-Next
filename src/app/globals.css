@@ -263,3 +263,43 @@ a {
   background: #e5e7eb;
   color: #374151;
 }
+
+.skeleton-card {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+  pointer-events: none;
+}
+
+.skeleton-number,
+.skeleton-name,
+.skeleton-art {
+  background: linear-gradient(90deg, #d1d5db 25%, #e5e7eb 50%, #d1d5db 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+}
+
+.skeleton-number {
+  width: 40px;
+  height: 14px;
+}
+
+.skeleton-art {
+  height: 160px;
+  margin: 16px 0;
+}
+
+.skeleton-name {
+  width: 60%;
+  height: 20px;
+  margin: 0 auto;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

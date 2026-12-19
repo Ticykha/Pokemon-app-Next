@@ -5,7 +5,7 @@ type PokemonCardProps = {
 };
 
 export default async function PokemonCard({ url }: PokemonCardProps) {
-  const response = await fetch(url);
+ const response = await fetch(url, { cache: "force-cache" });
   const pokemon = await response.json();
 
   const image = pokemon.sprites.other["official-artwork"].front_default;

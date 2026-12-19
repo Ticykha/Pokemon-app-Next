@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import PokemonCard from "./PokemonCard";
+import PokemonCardSkeleton from "./PokemonCardSkeleton";
 
 type PokemonItem = {
   name: string;
@@ -10,7 +12,9 @@ type PokemonListProps = {
 };
 
 export default async function PokemonList({ search }: PokemonListProps) {
-  const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151");
+  const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151", {
+    cache: "force-cache",
+  });
   const data = await response.json();
 
   const filtered = data.results.filter((pokemon: PokemonItem) =>
@@ -24,7 +28,9 @@ export default async function PokemonList({ search }: PokemonListProps) {
   return (
     <div className="pokemon-grid">
       {filtered.map((pokemon: PokemonItem) => (
-        <PokemonCard key={pokemon.name} url={pokemon.url} />
+        <Suspense key={pokemon.name} fallback={<PokemonCardSkeleton />}>
+          <PokemonCard url={pokemon.url} />
+        </Suspense>
       ))}
     </div>
   );
