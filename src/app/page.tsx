@@ -1,15 +1,27 @@
 import { Suspense } from "react";
 import PokemonList from "@/components/PokemonList";
+import SearchBar from "@/components/SearchBar";
 
-export default function Home() {
+type HomeProps = {
+  searchParams: Promise<{ search?: string }>;
+};
+
+export default async function Home({ searchParams }: HomeProps) {
+  const params = await searchParams;
+  const search = params.search ?? "";
+
   return (
     <main className="pokedex-page">
       <header className="pokedex-header">
-        <p className="pokedex-eyebrow">Explore the Pokémon</p>
+        <p className="pokedex-eyebrow">Here are the Pokémons</p>
         <h1>Pokédex</h1>
       </header>
-      <Suspense fallback={<p className="pokedex-loading">Loading Pokémon...</p>}>
-        <PokemonList />
+      <SearchBar search={search} />
+      <Suspense
+        key={search}
+        fallback={<p className="pokedex-loading">Loading Pokémon...</p>}
+      >
+        <PokemonList search={search} />
       </Suspense>
     </main>
   );
